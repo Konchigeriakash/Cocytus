@@ -40,18 +40,61 @@
   <main class="container">
     <!-- STEP 1: OVERVIEW & START -->
     <section id="page-setup" class="page is-active" aria-labelledby="setup-heading">
-      <div class="page-head overview-hero">
-        <div>
-          <p class="page-kicker">Procurement workspace / Monthly planning</p>
-          <h2 id="setup-heading">Monthly Setup &amp; Overview</h2>
-          <p class="page-desc">Pick your clinic supply list, month, and spending limit. We check what is on the shelf, what expires soon, and which trusted vendor gives the best on-time price.</p>
-          <a href="#setup-dataset" class="hero-link">Configure your plan <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="supply-journey" aria-hidden="true">
-          <span class="journey-orbit orbit-one"></span><span class="journey-orbit orbit-two"></span>
-          <div class="journey-node"><span>01</span><strong>Assess demand</strong></div>
-          <div class="journey-node"><span>02</span><strong>Review risks</strong></div>
-          <div class="journey-node"><span>03</span><strong>Confirm supply</strong></div>
+      <div class="clinic-cinema" id="clinic-cinema">
+        <div class="clinic-screen">
+          <div class="clinic-orbits" aria-hidden="true"></div>
+          <article class="clinic-scene is-current">
+            <div class="clinic-copy">
+              <p class="page-kicker">Cocytus · Monthly planning</p>
+              <h2 id="setup-heading">The right supplies. <em>At the right time.</em></h2>
+              <p>Pick your clinic supply list, month, and spending limit. See what is on the shelf, what expires soon, and what your clinic needs next.</p>
+            </div>
+            <div class="clinic-art" aria-hidden="true">
+              <div class="clinic-stock">
+                <div class="clinic-art-header">Inventory assessment <span>Planning illustration</span></div>
+                <div class="clinic-shelves"><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div></div>
+                <div class="clinic-status-row"><span>On hand</span><strong>Assess demand</strong></div>
+              </div>
+            </div>
+          </article>
+          <article class="clinic-scene">
+            <div class="clinic-copy">
+              <p class="page-kicker">01 / Review</p>
+              <h2>Make every <em>constraint visible.</em></h2>
+              <p>Compare stock, expiry, expected demand, supplier eligibility and budget. Review exceptions before creating an order plan.</p>
+            </div>
+            <div class="clinic-art" aria-hidden="true">
+              <div class="clinic-review">
+                <div class="clinic-art-header">Decision workspace <span>Planning illustration</span></div>
+                <div class="clinic-check"><i>✓</i><span>Stock assessment</span><strong>Reviewed</strong></div>
+                <div class="clinic-check"><i>↗</i><span>Supplier lead time</span><strong>Compare</strong></div>
+                <div class="clinic-check"><i>!</i><span>Expiry and budget</span><strong>Review</strong></div>
+                <div class="clinic-status-row"><span>Planner approval</span><strong>Required</strong></div>
+              </div>
+            </div>
+          </article>
+          <article class="clinic-scene">
+            <div class="clinic-copy">
+              <p class="page-kicker">02 / Confirm</p>
+              <h2>From a plan to <em>the shelf.</em></h2>
+              <p>Approve a simulated procurement plan, generate order slips, and record deliveries. Keep partial receipts and remaining quantities visible.</p>
+            </div>
+            <div class="clinic-art" aria-hidden="true">
+              <div class="clinic-slip">
+                <div class="clinic-art-header">Procurement record <span>Simulation</span></div>
+                <div class="clinic-slip-paper"><strong>ORDER SLIP</strong><span></span><span></span><span></span><div>✓ <b>Ready for review</b></div></div>
+                <div class="clinic-status-row"><span>Delivery ledger</span><strong>Track receipts</strong></div>
+              </div>
+            </div>
+          </article>
+          <nav class="clinic-film-nav" aria-label="Procurement story">
+            <button type="button" data-clinic-scene="0" aria-current="step">01 / Assess</button>
+            <button type="button" data-clinic-scene="1">02 / Review</button>
+            <button type="button" data-clinic-scene="2">03 / Confirm</button>
+          </nav>
+          <button type="button" id="clinic-motion-toggle" class="clinic-motion">View still scenes</button>
+          <a href="#setup-dataset" class="clinic-configure">Configure your plan <span aria-hidden="true">↓</span></a>
+          <div class="clinic-film-progress" aria-hidden="true"></div>
         </div>
       </div>
 

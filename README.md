@@ -12,6 +12,10 @@ This is a local-only procurement planning prototype, with no authentication syst
 
 ## Local application preview
 
+![Cocytus cinematic procurement overview](docs/images/cinematic.png)
+
+A cinematic, scroll-driven procurement overview illustrates the local workflow before the actual planning controls.
+
 ![Cocytus local dashboard](docs/images/demo.jpg)
 
 Captured in the running Docker demo during [CI verification](https://github.com/Konchigeriakash/Cocytus/actions/runs/50464166305).

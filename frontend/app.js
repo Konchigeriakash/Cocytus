@@ -1260,6 +1260,63 @@ function wireEvents() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   wireEvents();
+  initializeClinicFilm();
   await loadDatasetsAndPlans();
   await loadOrderHistory();
 });
+function initializeClinicFilm() {
+  const stage = document.getElementById("clinic-cinema");
+  const scenes = [...stage.querySelectorAll(".clinic-scene")];
+  const controls = [...stage.querySelectorAll("[data-clinic-scene]")];
+  const toggle = document.getElementById("clinic-motion-toggle");
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let still = preference.matches;
+  let frame = 0;
+  let headerHeight = 0;
+  function update() {
+    frame = 0;
+    headerHeight = document.querySelector(".topbar").offsetHeight;
+    stage.style.setProperty("--film-header", headerHeight + "px");
+    const rect = stage.getBoundingClientRect();
+    const travel = Math.max(1, rect.height - window.innerHeight + headerHeight);
+    const progress = Math.max(0, Math.min(1, (headerHeight - rect.top) / travel));
+    stage.style.setProperty("--film-progress", String(progress));
+    const active = Math.min(2, Math.round(progress * 2));
+    scenes.forEach((scene, index) => {
+      const distance = progress * 2 - index;
+      const fade = Math.max(0, Math.min(1, (0.7 - Math.abs(distance)) / 0.38));
+      scene.style.setProperty("--scene-opacity", String(fade));
+      scene.style.setProperty("--scene-shift", String(distance * -45) + "px");
+      scene.classList.toggle("is-current", index === active);
+      if (still) scene.removeAttribute("aria-hidden");
+      else scene.setAttribute("aria-hidden", String(index !== active));
+    });
+    controls.forEach((button, index) => {
+      if (index === active) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  function queueUpdate() { if (!frame) frame = requestAnimationFrame(update); }
+  function applyMode() {
+    stage.classList.toggle("is-still", still);
+    toggle.textContent = still ? "Enable cinematic scroll" : "View still scenes";
+    update();
+  }
+  controls.forEach((button, index) => button.addEventListener("click", () => {
+    if (still) {
+      window.scrollTo({ top: window.scrollY + scenes[index].getBoundingClientRect().top - headerHeight });
+    } else {
+      const top = window.scrollY + stage.getBoundingClientRect().top - headerHeight;
+      const travel = stage.offsetHeight - window.innerHeight + headerHeight;
+      window.scrollTo({ top: top + travel * index / 2, behavior: preference.matches ? "instant" : "smooth" });
+    }
+  }));
+  toggle.addEventListener("click", () => {
+    still = !still;
+    applyMode();
+    window.scrollTo({ top: window.scrollY + stage.getBoundingClientRect().top - headerHeight, behavior: "instant" });
+  });
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate);
+  applyMode();
+}

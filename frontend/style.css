@@ -726,3 +726,77 @@ input:focus, select:focus {
 }
 @media (max-width: 480px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .budget-ledger-box { grid-template-columns: 1fr; } .topbar-meta { gap: 5px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* Local procurement story. The operational form remains one click away. */
+.clinic-cinema { --film-progress: 0; --film-header: 125px; position: relative; height: 245vh; margin-bottom: 26px; }
+.clinic-screen { position: sticky; top: var(--film-header); height: calc(100svh - var(--film-header) - 16px); min-height: 430px; border-radius: 24px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 82% 35%,#4c8063 0,transparent 54%),#183e34; color: #f0fff4; }
+.clinic-orbits { position: absolute; top: -45%; right: -14%; width: 70%; aspect-ratio: 1; border: 1px solid #a4e8b748; border-radius: 50%; box-shadow: 0 0 0 42px #a4e8b70e,0 0 0 90px #a4e8b709,0 0 0 140px #a4e8b706; transform: translate3d(calc(var(--film-progress) * -16vw),calc(var(--film-progress) * 25vh),0); }
+.clinic-scene { position: absolute; inset: 0; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 5%; padding: 4% 6% 100px; opacity: 0; transform: translateY(25px); pointer-events: none; transition: opacity .5s ease,transform .6s cubic-bezier(.18,.8,.32,1); }
+.clinic-scene.is-current { opacity: 1; transform: none; pointer-events: auto; }
+.clinic-copy .page-kicker { margin-bottom: 14px; }
+.clinic-copy h2 { font-size: clamp(38px,5.9vw,84px); color: #f2fff4; letter-spacing: -.065em; font-weight: 650; margin: 0; line-height: 1.01; max-width: 760px; }
+.clinic-copy h2 em { color: #b3e8bf; display: block; font-style: normal; }
+.clinic-copy > p:last-child { max-width: 490px; margin: 20px 0 0; color: #d6eede; font-size: clamp(14px,1.25vw,18px); line-height: 1.6; }
+.clinic-art { perspective: 1000px; }
+.clinic-art > div { background: #f5fff7; color: #224238; border-radius: 20px; padding: clamp(15px,2vw,26px); box-shadow: 0 40px 75px #07261cb0,0 0 0 10px #c8f5d51d; border: 1px solid #d7f4df; transform: rotateY(calc(-11deg + 20deg * var(--film-progress))) rotateX(calc(7deg - 12deg * var(--film-progress))) translateY(calc(22px - 45px * var(--film-progress))); }
+.clinic-art-header { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; border-bottom: 1px solid #d4e6d9; padding-bottom: 14px; font-weight: 700; font-size: 14px; }
+.clinic-art-header span { color: #526f5d; font-size: 10px; font-weight: 500; }
+.clinic-shelves { display: grid; gap: 12px; margin-block: 22px; padding: 12px 16px; background: #dcece0; border-radius: 12px; }
+.clinic-shelves > div { display: flex; align-items: end; justify-content: space-around; gap: 8px; border-bottom: 5px solid #91b69d; padding: 5px 4px 0; }
+.clinic-shelves i { display: block; width: 19%; height: 34px; background: linear-gradient(110deg,#f6fff7 0 28%,#bcdfc5 28% 55%,#80ab90 56%); border-radius: 3px 3px 0 0; box-shadow: 3px 1px 0 #5f9e79; }
+.clinic-shelves i:nth-child(even) { height: 44px; background: linear-gradient(110deg,#f1f4cf 0 58%,#d7dab0 60%); box-shadow: 3px 1px 0 #adba7d; }
+.clinic-status-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 12px; color: #507661; border-top: 1px solid #d4e6d9; padding-top: 14px; }
+.clinic-status-row strong { color: #1d6a4d; }
+.clinic-check { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 10px; margin-top: 12px; background: #e6f3e8; border-radius: 10px; }
+.clinic-check i { display: grid; place-items: center; background: #b5dfc0; border-radius: 50%; width: 27px; height: 27px; font-style: normal; font-weight: 700; }
+.clinic-check strong { margin-left: auto; font-size: 10px; color: #3c7655; }
+.clinic-review .clinic-status-row { margin-top: 18px; }
+.clinic-slip-paper { margin: 16px 12%; padding: 20px; background: #fff; border: 1px solid #d4e6d9; box-shadow: 0 8px 20px #28654a18; border-radius: 8px; display: grid; gap: 12px; }
+.clinic-slip-paper strong { color: #19715e; font-size: 14px; letter-spacing: .08em; }
+.clinic-slip-paper > span { height: 7px; background: #dbe9de; border-radius: 2px; }
+.clinic-slip-paper > span:nth-child(3) { width: 66%; }
+.clinic-slip-paper > div { color: #28714e; font-size: 12px; line-height: 1.5; padding: 8px; background: #e8f6eb; border-radius: 5px; }
+.clinic-film-nav { position: absolute; bottom: 24px; left: 6%; right: 6%; display: flex; gap: 24px; border-top: 1px solid #c2e9d06b; padding-top: 12px; }
+.clinic-film-nav button,.clinic-motion { background: transparent; border: 0; color: #d7eddf; cursor: pointer; font: inherit; font-size: 12px; }
+.clinic-film-nav button[aria-current] { color: #fff; font-weight: 700; }
+.clinic-motion { position: absolute; top: 20px; right: 6%; border: 1px solid #c2e9d06b; border-radius: 50px; padding: 7px 13px; z-index: 3; }
+.clinic-configure { display: inline-flex; gap: 10px; position: absolute; z-index: 3; bottom: 75px; left: 6%; padding: 12px 18px; background: #c8f1d3; color: #183e34; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 13px; }
+.clinic-film-progress { position: absolute; bottom: 54px; left: 6%; right: 6%; height: 2px; background: #bcf1cd; transform: scaleX(var(--film-progress)); transform-origin: left; }
+.clinic-cinema.is-still { height: auto; }
+.clinic-cinema.is-still .clinic-screen { position: relative; top: 0; height: auto; }
+.clinic-cinema.is-still .clinic-scene { position: relative; min-height: 420px; opacity: 1; transform: none; padding-bottom: 75px; pointer-events: auto; }
+.clinic-cinema.is-still .clinic-scene:last-of-type { padding-bottom: 140px; }
+.clinic-cinema.is-still .clinic-art > div { transform: none; }
+.clinic-cinema.is-still .clinic-film-progress { display: none; }
+.clinic-cinema :focus-visible { outline: 2px solid #d3f8dc; outline-offset: 4px; }
+@media(max-width: 800px) {
+  .clinic-cinema { height: 218vh; }.clinic-cinema.is-still { height: auto; }
+  .clinic-screen { min-height: 500px; border-radius: 16px; }
+  .clinic-scene { grid-template-columns: 1fr; align-content: center; gap: 18px; padding: 40px 7% 110px; }
+  .clinic-copy h2 { font-size: clamp(30px,7.5vw,54px); }
+  .clinic-copy .page-kicker { font-size: 10px; margin-bottom: 8px; }
+  .clinic-copy > p:last-child { font-size: 13px; margin-top: 10px; }
+  .clinic-art > div { padding: 11px; }
+  .clinic-shelves { gap: 5px; margin-block: 10px; padding: 6px; }
+  .clinic-shelves i { height: 20px; }.clinic-shelves i:nth-child(even) { height: 25px; }
+  .clinic-art-header { padding-bottom: 6px; font-size: 12px; }
+  .clinic-status-row { padding-top: 7px; font-size: 11px; }
+  .clinic-check { padding: 5px; margin-top: 6px; font-size: 11px; }
+  .clinic-slip-paper { padding: 9px; margin: 8px 12%; gap: 5px; }
+  .clinic-film-nav { gap: 7px; justify-content: space-between; bottom: 19px; }
+  .clinic-film-nav button { font-size: 10px; }
+  .clinic-motion { top: 10px; }
+  .clinic-configure { bottom: 59px; padding: 9px 14px; }
+  .clinic-film-progress { bottom: 49px; }
+}
+@media(max-height: 750px) and (min-width: 801px) {
+  .clinic-copy h2 { font-size: clamp(36px,6.9vh,63px); }
+}
+.clinic-cinema:not(.is-still) .clinic-scene { opacity: var(--scene-opacity,0); transform: translateY(var(--scene-shift,0)); transition: none; }
+/* Clinical film uses an architectural plotting grid and stacked stock surfaces. */
+.clinic-screen { background: radial-gradient(ellipse at 86% 22%,#316850 0,transparent 58%),#123b32; }
+.clinic-orbits { top: -21%; right: -12%; width: 77%; height: 125%; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; opacity: .7; background-image: linear-gradient(#b3e8bf19 1px,transparent 1px),linear-gradient(90deg,#b3e8bf19 1px,transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(110deg,transparent,#000 40%,#000 65%,transparent); transform: perspective(1000px) rotateX(22deg) rotateZ(-12deg) translate3d(calc(var(--film-progress) * -10vw),calc(var(--film-progress) * 15vh),0); }
+.clinic-art > div { border-radius: 11px; box-shadow: 0 25px 55px #071f17ad,10px 12px 0 #8ab49a30,20px 24px 0 #8ab49a17; }
+.clinic-shelves { border-radius: 5px; background: linear-gradient(120deg,#d5e6d8,#eef6ec); }
+.clinic-shelves > div { transform: skewY(-1deg); border-bottom-width: 7px; box-shadow: 0 4px 3px #527d5f24; }
+.clinic-shelves i { transform: skewY(1deg); }
+.clinic-film-nav button[aria-current] { border-bottom: 2px solid #b5efc8; padding-bottom: 3px; }
