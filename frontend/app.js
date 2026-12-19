@@ -107,12 +107,19 @@ async function apiJson(url, opts) {
 }
 
 function switchPage(pageName) {
+  const previousPage = document.querySelector(".page.is-active");
   document.querySelectorAll(".page").forEach((sec) => {
     sec.classList.toggle("is-active", sec.id === "page-" + pageName);
   });
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.getAttribute("data-page") === pageName);
+    const active = btn.getAttribute("data-page") === pageName;
+    btn.classList.toggle("is-active", active);
+    if (active) btn.setAttribute("aria-current", "step");
+    else btn.removeAttribute("aria-current");
   });
+  if (previousPage && previousPage.id !== "page-" + pageName) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 }
 
 function badgeClassForStatus(status) {
@@ -349,8 +356,7 @@ function renderAdjustItemsTable() {
     const tdQty = el("td", "num");
     const qtyInput = el("input", "input-compact");
     qtyInput.type = "number";
-    qtyInput.min = "1";
-    qtyInput.max = String(item.qty);
+    qtyInput.min = "0";
     qtyInput.step = "1";
     qtyInput.value = String(ovr && ovr.net_need !== null && ovr.net_need !== undefined ? ovr.net_need : n.net_need);
     qtyInput.addEventListener("change", () => {
@@ -1035,7 +1041,8 @@ function renderIncomingDeliveries(incoming) {
     dateInput.setAttribute("aria-label", "Actual arrival date");
     const qtyInput = el("input", "input-compact");
     qtyInput.type = "number";
-    qtyInput.min = "0";
+    qtyInput.min = "1";
+    qtyInput.max = String(item.qty);
     qtyInput.step = "1";
     qtyInput.value = String(item.qty);
     qtyInput.setAttribute("aria-label", "Quantity received");
