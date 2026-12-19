@@ -9,12 +9,13 @@
 </head>
 <body>
   <header class="topbar">
+    <div class="reading-progress" aria-hidden="true"></div>
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">+</div>
         <div>
           <h1>Cocytus</h1>
-          <p class="brand-sub">Simple 3-Step Clinical Supply Ordering</p>
+          <p class="brand-sub">Clinical supply intelligence</p>
         </div>
       </div>
       <div class="topbar-meta">
@@ -25,9 +26,9 @@
     </div>
 
     <nav class="nav-tabs" aria-label="Procurement workflow">
-      <button type="button" class="nav-tab is-active" data-page="setup">1. Overview &amp; Start</button>
-      <button type="button" class="nav-tab" data-page="decisions">2. Needs Your Decision</button>
-      <button type="button" class="nav-tab" data-page="orders">3. Orders &amp; Receiving</button>
+      <button type="button" class="nav-tab is-active" data-page="setup" aria-current="step"><span class="step-number">01</span> Overview &amp; Start</button>
+      <button type="button" class="nav-tab" data-page="decisions"><span class="step-number">02</span> Needs Your Decision</button>
+      <button type="button" class="nav-tab" data-page="orders"><span class="step-number">03</span> Orders &amp; Receiving</button>
     </nav>
   </header>
 
@@ -39,10 +40,18 @@
   <main class="container">
     <!-- STEP 1: OVERVIEW & START -->
     <section id="page-setup" class="page is-active" aria-labelledby="setup-heading">
-      <div class="page-head">
+      <div class="page-head overview-hero">
         <div>
+          <p class="page-kicker">Procurement workspace / Monthly planning</p>
           <h2 id="setup-heading">Monthly Setup &amp; Overview</h2>
           <p class="page-desc">Pick your clinic supply list, month, and spending limit. We check what is on the shelf, what expires soon, and which trusted vendor gives the best on-time price.</p>
+          <a href="#setup-dataset" class="hero-link">Configure your plan <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="supply-journey" aria-hidden="true">
+          <span class="journey-orbit orbit-one"></span><span class="journey-orbit orbit-two"></span>
+          <div class="journey-node"><span>01</span><strong>Assess demand</strong></div>
+          <div class="journey-node"><span>02</span><strong>Review risks</strong></div>
+          <div class="journey-node"><span>03</span><strong>Confirm supply</strong></div>
         </div>
       </div>
 
